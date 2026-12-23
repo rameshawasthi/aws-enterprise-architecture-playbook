@@ -1,0 +1,18 @@
+digraph VPC {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.3, ranksep=0.3, fontname="DejaVu Sans", label="D1-001 | Secure segmented VPC foundation\nLevel 1 design — not deployed", labelloc=t, fontsize=17];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#64748b", fillcolor="#f8fafc", margin="0.18,0.1"];
+  edge [color="#64748b", fontname="DejaVu Sans", fontsize=10, dir=none];
+  internet [label="Internet\nNo public IP or workload attached", fillcolor="#f1f5f9"];
+  network [shape=plain, label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="5" CELLPADDING="12" COLOR="#64748b">
+      <TR><TD COLSPAN="3" BGCOLOR="#e2e8f0"><B>Fictional workload account · Tokyo (ap-northeast-1)</B></TD></TR>
+      <TR><TD COLSPAN="3" BGCOLOR="#dbeafe"><B>VPC 10.60.0.0/16</B><BR/><FONT POINT-SIZE="10">Automatic public IPv4 OFF · AWS local routes in all tables</FONT></TD></TR>
+      <TR><TD PORT="igw" COLSPAN="3" BGCOLOR="#e0f2fe"><B>Internet gateway</B><BR/><FONT POINT-SIZE="10">Attached to VPC; default route only in public table</FONT></TD></TR>
+      <TR><TD BGCOLOR="#e2e8f0"><B>Route association / tier</B></TD><TD BGCOLOR="#e2e8f0"><B>Example AZ 1a</B></TD><TD BGCOLOR="#e2e8f0"><B>Example AZ 1c</B></TD></TR>
+      <TR><TD BGCOLOR="#ffedd5"><B>Public entry</B><BR/>Local + 0.0.0.0/0 → IGW</TD><TD BGCOLOR="#ffedd5"><B>public-1</B><BR/>10.60.0.0/24</TD><TD BGCOLOR="#ffedd5"><B>public-2</B><BR/>10.60.1.0/24</TD></TR>
+      <TR><TD BGCOLOR="#dbeafe"><B>Private application</B><BR/>Local only</TD><TD BGCOLOR="#dbeafe"><B>app-1</B><BR/>10.60.10.0/24</TD><TD BGCOLOR="#dbeafe"><B>app-2</B><BR/>10.60.11.0/24</TD></TR>
+      <TR><TD BGCOLOR="#dcfce7"><B>Isolated data</B><BR/>Local only</TD><TD BGCOLOR="#dcfce7"><B>data-1</B><BR/>10.60.20.0/24</TD><TD BGCOLOR="#dcfce7"><B>data-2</B><BR/>10.60.21.0/24</TD></TR>
+      <TR><TD COLSPAN="3" BGCOLOR="#f1f5f9"><FONT POINT-SIZE="10">No NAT, load balancer, compute, database, endpoints or traffic logs in this baseline.</FONT></TD></TR>
+    </TABLE>>];
+  internet -> network:n [label="  logical internet attachment"];
+}

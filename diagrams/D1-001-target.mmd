@@ -1,0 +1,26 @@
+flowchart TB
+  S["Approved suppliers (future real CIDRs)"]
+  subgraph R["Fictional workload account · Tokyo"]
+    subgraph V["VPC 10.60.0.0/16"]
+      G[IGW]
+      LB["Future public ALB · TLS 443 · entry SG"]
+      subgraph A["AZ 1a"]
+        P1["Public 10.60.0.0/24"]
+        A1["App 10.60.10.0/24 · future workload"]
+        D1["Data 10.60.20.0/24 · future database"]
+      end
+      subgraph B["AZ 1c"]
+        P2["Public 10.60.1.0/24"]
+        A2["App 10.60.11.0/24 · future workload"]
+        D2["Data 10.60.21.0/24 · future database"]
+      end
+      G --> LB
+      LB -. ENI attachment .-> P1 & P2
+      LB -->|TLS 8443| A1 & A2
+      A1 -->|TCP 5432 TLS| D1 & D2
+      A2 -->|TCP 5432 TLS| D1 & D2
+    end
+  end
+  S -->|HTTPS 443| G
+  classDef future stroke-dasharray:5 5,fill:#eee,stroke:#777,color:#222
+  class LB,A1,A2,D1,D2 future

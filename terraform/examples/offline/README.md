@@ -1,0 +1,2 @@
+# Offline Terraform practice
+Only variables, functions, locals, outputs; no provider, AWS resources, remote backend or credentials. Illustrative example, not a VPC module. If Terraform installed, run terraform fmt -check, terraform init -backend=false, terraform validate, optionally terraform plan -input=false. Expected three sample /24 ranges. No apply. Terraform CLI was not installed in the preparation environment; not validated.

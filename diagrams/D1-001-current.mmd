@@ -1,0 +1,6 @@
+flowchart LR
+  users[Supplier users] --> manual[Manual exchange]
+  subgraph site[Fictional manufacturing site]
+    manual --> existing[Existing workflow]
+    existing --> erp[Internal ERP]
+  end

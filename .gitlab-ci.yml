@@ -1,0 +1,22 @@
+# Phase 0: credential-free checks only.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+stages:
+  - validate
+repository-check:
+  stage: validate
+  # Review and pin image digest before remote execution.
+  image: python:3.12-slim
+  script:
+    - python3 scripts/check_repository.py
+    - python3 scripts/check_sprint01.py
+    - python3 -m compileall -q scripts
+  rules:
+    - when: on_success
+# Future case stages: fmt, init -backend=false, validate, mock tests, security scan,
+# policy, approved read-scoped plan, controlled deployment, evidence, drift, cleanup.
+# No cloud credentials, state access, apply or destroy jobs enabled.

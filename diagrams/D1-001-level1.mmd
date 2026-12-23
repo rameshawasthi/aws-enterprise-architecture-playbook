@@ -1,0 +1,25 @@
+flowchart TB
+  I[Internet - no workload attached]
+  subgraph R["Fictional workload account · Tokyo Region"]
+    subgraph V["VPC 10.60.0.0/16 · proposed, not deployed"]
+      G[Internet Gateway]
+      RT[Public RT: local + default via IGW]
+      RA[App RT: local only]
+      RD[Data RT: local only]
+      subgraph AZA["Example AZ 1a"]
+        P1[Public 10.60.0.0/24]
+        A1[App 10.60.10.0/24]
+        D1[Data 10.60.20.0/24]
+      end
+      subgraph AZC["Example AZ 1c"]
+        P2[Public 10.60.1.0/24]
+        A2[App 10.60.11.0/24]
+        D2[Data 10.60.21.0/24]
+      end
+      RT --- P1 & P2
+      RA --- A1 & A2
+      RD --- D1 & D2
+      RT --- G
+    end
+  end
+  G --- I
